@@ -74,8 +74,12 @@ let moveResetTimer = null;
 let moveStartTime = null;
 let hoveringOverlay = false;
 
-countVideos.textContent = String(MEDIA.videos.length);
-countPictures.textContent = String(MEDIA.pictures.length);
+function updateCounts() {
+  countVideos.textContent = String(MEDIA.videos.length);
+  countPictures.textContent = String(MEDIA.pictures.length);
+}
+
+updateCounts();
 
 function hideOverlay() {
   overlay.classList.remove("visible");
@@ -219,4 +223,27 @@ document.documentElement.addEventListener("mouseleave", () => {
   hideOverlay();
 });
 
+async function loadManifest() {
+  try {
+    const response = await fetch("media-manifest.json", { cache: "no-store" });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (Array.isArray(data.videos)) {
+      MEDIA.videos = data.videos;
+    }
+    if (Array.isArray(data.pictures)) {
+      MEDIA.pictures = data.pictures;
+    }
+    const currentList = MEDIA[activeCategory] || [];
+    if (currentList.length > 0 && !currentList.some((item) => item.id === activeItemId)) {
+      activeItemId = currentList[0].id;
+    }
+    updateCounts();
+    renderGrid();
+  } catch {
+    // Keep inline MEDIA fallback when running offline or via file://
+  }
+}
+
 renderGrid();
+loadManifest();

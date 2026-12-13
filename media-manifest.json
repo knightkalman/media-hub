@@ -1,0 +1,55 @@
+{
+  "videos": [
+    {
+      "id": "vilnius-kling-5s",
+      "title": "Vilnius Sun-Shower",
+      "subtitle": "5s Video · MP4",
+      "src": "media/videos/kling_20261213_VIDEO_5_second_c_3863_0.mp4",
+      "badge": "Video"
+    }
+  ],
+  "pictures": [
+    {
+      "id": "vilnius-miss-lithuania-v3",
+      "title": "Miss Lithuania — Vilnius v3",
+      "subtitle": "16:9 Still · JPG",
+      "src": "media/pictures/miss_lithuania_vilnius_v3_1797146458356.jpg",
+      "badge": "Photo"
+    },
+    {
+      "id": "vilnius-miss-lithuania-v4",
+      "title": "Miss Lithuania — Vilnius v4",
+      "subtitle": "16:9 Still · JPG",
+      "src": "media/pictures/miss_lithuania_vilnius_v4_1797147361193.jpg",
+      "badge": "Photo"
+    },
+    {
+      "id": "vilnius-miss-lithuania-v5",
+      "title": "Miss Lithuania — Vilnius v5",
+      "subtitle": "16:9 Still · JPG",
+      "src": "media/pictures/miss_lithuania_vilnius_v5_1797147511690.jpg",
+      "badge": "Photo"
+    },
+    {
+      "id": "vilnius-miss-lithuania-v6",
+      "title": "Miss Lithuania — Vilnius v6",
+      "subtitle": "16:9 Still · JPG",
+      "src": "media/pictures/miss_lithuania_vilnius_v6_1797147787168.jpg",
+      "badge": "Photo"
+    },
+    {
+      "id": "vilnius-miss-lithuania-v7",
+      "title": "Miss Lithuania — Vilnius v7",
+      "subtitle": "16:9 Still · JPG",
+      "src": "media/pictures/miss_lithuania_vilnius_v7_1797147901474.jpg",
+      "badge": "Photo"
+    },
+    {
+      "id": "vilnius-miss-lithuania-v8",
+      "title": "Miss Lithuania — Vilnius v8",
+      "subtitle": "16:9 Still · JPG",
+      "src": "media/pictures/miss_lithuania_vilnius_v8_1797148285828.jpg",
+      "badge": "Photo"
+    }
+  ]
+}

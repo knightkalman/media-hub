@@ -1,0 +1,33 @@
+name: Update Media Manifest
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "media/**"
+      - "scripts/generate-manifest.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate media-manifest.json
+        run: python3 scripts/generate-manifest.py
+
+      - name: Commit updated manifest if changed
+        run: |
+          if [ -n "$(git status --porcelain media-manifest.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add media-manifest.json
+            git commit -m "Update media-manifest.json"
+            git push
+          fi
