@@ -13,7 +13,7 @@ PICTURE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
 
 def format_title(stem: str) -> str:
     """Turn a filename stem into a clean display title."""
-    cleaned = re.sub(r"_\d{10,}$", "", stem)
+    cleaned = re.sub(r"_(?:\d{10,}|\d{4}-\d{2}-\d{2}-\d{2}-\d{2})$", "", stem)
     words = [w for w in re.split(r"[_\-\s]+", cleaned) if w]
     formatted = []
     for word in words:
