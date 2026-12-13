@@ -25,22 +25,22 @@
     />
   </main>
 
-  <aside id="overlay" class="overlay" aria-label="Media Controls">
-    <div class="overlay-bar">
+  <aside id="overlay" class="overlay" aria-label="Media Controls" aria-hidden="true">
+    <div class="overlay-header">
       <div class="tabs" role="tablist">
         <button id="tab-videos" class="tab-btn active" role="tab" aria-selected="true" data-category="videos">
-          Videos
+          Videos <span class="tab-count" id="count-videos">1</span>
         </button>
         <button id="tab-pictures" class="tab-btn" role="tab" aria-selected="false" data-category="pictures">
-          Pictures
+          Pictures <span class="tab-count" id="count-pictures">1</span>
         </button>
       </div>
       <button id="mute-btn" class="mute-btn" type="button" title="Toggle sound">
-        Unmute
+        Sound: Off
       </button>
     </div>
 
-    <ul id="media-list" class="media-list" aria-live="polite"></ul>
+    <div id="media-grid" class="media-grid" aria-live="polite"></div>
   </aside>
 
   <script src="app.js"></script>
