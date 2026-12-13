@@ -10,10 +10,45 @@ const MEDIA = {
   ],
   pictures: [
     {
-      id: "vilnius-miss-lithuania",
-      title: "Miss Lithuania — Vilnius",
+      id: "vilnius-miss-lithuania-v3",
+      title: "Miss Lithuania — Vilnius v3",
       subtitle: "16:9 Still · JPG",
       src: "media/pictures/miss_lithuania_vilnius_v3_1797146458356.jpg",
+      badge: "Photo",
+    },
+    {
+      id: "vilnius-miss-lithuania-v4",
+      title: "Miss Lithuania — Vilnius v4",
+      subtitle: "16:9 Still · JPG",
+      src: "media/pictures/miss_lithuania_vilnius_v4_1797147361193.jpg",
+      badge: "Photo",
+    },
+    {
+      id: "vilnius-miss-lithuania-v5",
+      title: "Miss Lithuania — Vilnius v5",
+      subtitle: "16:9 Still · JPG",
+      src: "media/pictures/miss_lithuania_vilnius_v5_1797147511690.jpg",
+      badge: "Photo",
+    },
+    {
+      id: "vilnius-miss-lithuania-v6",
+      title: "Miss Lithuania — Vilnius v6",
+      subtitle: "16:9 Still · JPG",
+      src: "media/pictures/miss_lithuania_vilnius_v6_1797147787168.jpg",
+      badge: "Photo",
+    },
+    {
+      id: "vilnius-miss-lithuania-v7",
+      title: "Miss Lithuania — Vilnius v7",
+      subtitle: "16:9 Still · JPG",
+      src: "media/pictures/miss_lithuania_vilnius_v7_1797147901474.jpg",
+      badge: "Photo",
+    },
+    {
+      id: "vilnius-miss-lithuania-v8",
+      title: "Miss Lithuania — Vilnius v8",
+      subtitle: "16:9 Still · JPG",
+      src: "media/pictures/miss_lithuania_vilnius_v8_1797148285828.jpg",
       badge: "Photo",
     },
   ],
@@ -28,9 +63,15 @@ const muteBtn = document.getElementById("mute-btn");
 const countVideos = document.getElementById("count-videos");
 const countPictures = document.getElementById("count-pictures");
 
+const REVEAL_MOVE_MS = 2000;
+const MOVE_IDLE_RESET_MS = 350;
+const HIDE_DELAY_MS = 2000;
+
 let activeCategory = "videos";
 let activeItemId = MEDIA.videos[0].id;
 let hideTimer = null;
+let moveResetTimer = null;
+let moveStartTime = null;
 let hoveringOverlay = false;
 
 countVideos.textContent = String(MEDIA.videos.length);
@@ -40,6 +81,8 @@ function hideOverlay() {
   overlay.classList.remove("visible");
   overlay.setAttribute("aria-hidden", "true");
   document.body.classList.remove("ui-active");
+  moveStartTime = null;
+  clearTimeout(moveResetTimer);
 }
 
 function showOverlay() {
@@ -48,7 +91,30 @@ function showOverlay() {
   document.body.classList.add("ui-active");
   clearTimeout(hideTimer);
   if (!hoveringOverlay) {
-    hideTimer = setTimeout(hideOverlay, 2000);
+    hideTimer = setTimeout(hideOverlay, HIDE_DELAY_MS);
+  }
+}
+
+function handleMouseMove() {
+  if (overlay.classList.contains("visible")) {
+    showOverlay();
+    return;
+  }
+
+  const now = Date.now();
+  if (moveStartTime === null) {
+    moveStartTime = now;
+  }
+
+  clearTimeout(moveResetTimer);
+  moveResetTimer = setTimeout(() => {
+    moveStartTime = null;
+  }, MOVE_IDLE_RESET_MS);
+
+  if (now - moveStartTime >= REVEAL_MOVE_MS) {
+    clearTimeout(moveResetTimer);
+    moveStartTime = null;
+    showOverlay();
   }
 }
 
@@ -63,8 +129,8 @@ function renderGrid() {
 
     const thumbEl =
       activeCategory === "videos"
-        ? `<video class="thumb-media" src="${item.src}#t=0.5" muted preload="metadata" playsinline></video>`
-        : `<img class="thumb-media" src="${item.src}" alt="${item.title}" loading="lazy" />`;
+        ? `<video class="thumb-media" src="${item.src}#t=0.5" muted preload="auto" playsinline></video>`
+        : `<img class="thumb-media" src="${item.src}" alt="${item.title}" />`;
 
     card.innerHTML = `
       <div class="thumb-wrap">
@@ -76,6 +142,19 @@ function renderGrid() {
         <div class="card-sub">${item.subtitle}</div>
       </div>
     `;
+
+    const thumbVideo = card.querySelector("video.thumb-media");
+    if (thumbVideo) {
+      thumbVideo.addEventListener(
+        "loadeddata",
+        () => {
+          if (thumbVideo.readyState >= 2) {
+            thumbVideo.currentTime = Math.min(0.5, (thumbVideo.duration || 1) * 0.25);
+          }
+        },
+        { once: true }
+      );
+    }
 
     card.addEventListener("click", () => selectMedia(activeCategory, item));
     mediaGrid.appendChild(card);
@@ -132,7 +211,7 @@ overlay.addEventListener("mouseleave", () => {
   showOverlay();
 });
 
-document.addEventListener("mousemove", showOverlay);
+document.addEventListener("mousemove", handleMouseMove);
 document.addEventListener("touchstart", showOverlay, { passive: true });
 document.documentElement.addEventListener("mouseleave", () => {
   hoveringOverlay = false;
