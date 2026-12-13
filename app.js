@@ -68,6 +68,7 @@ const MOVE_IDLE_RESET_MS = 350;
 const HIDE_DELAY_MS = 2000;
 
 let activeCategory = "videos";
+let currentMediaCategory = "videos";
 let activeItemId = MEDIA.videos[0].id;
 let hideTimer = null;
 let moveResetTimer = null;
@@ -165,7 +166,17 @@ function renderGrid() {
   });
 }
 
+function setActiveCategory(category) {
+  activeCategory = category;
+  tabButtons.forEach((b) => {
+    const isSelected = b.dataset.category === category;
+    b.classList.toggle("active", isSelected);
+    b.setAttribute("aria-selected", String(isSelected));
+  });
+}
+
 function selectMedia(category, item) {
+  currentMediaCategory = category;
   activeItemId = item.id;
 
   if (category === "videos") {
@@ -185,17 +196,28 @@ function selectMedia(category, item) {
     muteBtn.classList.add("hidden");
   }
 
+  if (activeCategory !== category) {
+    setActiveCategory(category);
+  }
   renderGrid();
+}
+
+function stepMedia(direction) {
+  const items = MEDIA[currentMediaCategory] || [];
+  if (items.length === 0) return;
+
+  const currentIndex = items.findIndex((item) => item.id === activeItemId);
+  const nextIndex =
+    currentIndex === -1
+      ? 0
+      : (currentIndex + direction + items.length) % items.length;
+
+  selectMedia(currentMediaCategory, items[nextIndex]);
 }
 
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    activeCategory = btn.dataset.category;
-    tabButtons.forEach((b) => {
-      const isSelected = b === btn;
-      b.classList.toggle("active", isSelected);
-      b.setAttribute("aria-selected", String(isSelected));
-    });
+    setActiveCategory(btn.dataset.category);
     renderGrid();
   });
 });
@@ -216,6 +238,16 @@ overlay.addEventListener("mouseleave", () => {
 });
 
 document.addEventListener("mousemove", handleMouseMove);
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    stepMedia(1);
+  } else if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    stepMedia(-1);
+  }
+});
 document.addEventListener("touchstart", showOverlay, { passive: true });
 document.documentElement.addEventListener("mouseleave", () => {
   hoveringOverlay = false;
