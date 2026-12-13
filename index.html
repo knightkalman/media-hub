@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="stage" class="stage">
+    <video
+      id="video-player"
+      class="fullscreen-media"
+      src="media/videos/kling_20261213_VIDEO_5_second_c_3863_0.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+    ></video>
+    <img
+      id="image-viewer"
+      class="fullscreen-media hidden"
+      src=""
+      alt="Selected picture"
+    />
+  </main>
+
+  <aside id="overlay" class="overlay" aria-label="Media Controls">
+    <div class="overlay-bar">
+      <div class="tabs" role="tablist">
+        <button id="tab-videos" class="tab-btn active" role="tab" aria-selected="true" data-category="videos">
+          Videos
+        </button>
+        <button id="tab-pictures" class="tab-btn" role="tab" aria-selected="false" data-category="pictures">
+          Pictures
+        </button>
+      </div>
+      <button id="mute-btn" class="mute-btn" type="button" title="Toggle sound">
+        Unmute
+      </button>
+    </div>
+
+    <ul id="media-list" class="media-list" aria-live="polite"></ul>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
