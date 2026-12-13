@@ -10,6 +10,34 @@
   ],
   "pictures": [
     {
+      "id": "photo-kling-20261213-image-tight-clos-4126-0",
+      "title": "Kling 20261213 Image Tight Clos 4126 0",
+      "subtitle": "Still · PNG",
+      "src": "media/pictures/kling_20261213_IMAGE_Tight_clos_4126_0.png",
+      "badge": "Photo"
+    },
+    {
+      "id": "photo-kling-20261213-image-tight-clos-4493-0",
+      "title": "Kling 20261213 Image Tight Clos 4493 0",
+      "subtitle": "Still · PNG",
+      "src": "media/pictures/kling_20261213_IMAGE_Tight_clos_4493_0.png",
+      "badge": "Photo"
+    },
+    {
+      "id": "photo-miss-lithuania-vilnius-v10",
+      "title": "Miss Lithuania Vilnius v10",
+      "subtitle": "Still · PNG",
+      "src": "media/pictures/miss_lithuania_vilnius_v10.png",
+      "badge": "Photo"
+    },
+    {
+      "id": "photo-miss-lithuania-vilnius-v11",
+      "title": "Miss Lithuania Vilnius v11",
+      "subtitle": "Still · WEBP",
+      "src": "media/pictures/miss_lithuania_vilnius_v11.webp",
+      "badge": "Photo"
+    },
+    {
       "id": "vilnius-miss-lithuania-v3",
       "title": "Miss Lithuania — Vilnius v3",
       "subtitle": "16:9 Still · JPG",
@@ -49,6 +77,13 @@
       "title": "Miss Lithuania — Vilnius v8",
       "subtitle": "16:9 Still · JPG",
       "src": "media/pictures/miss_lithuania_vilnius_v8_1797148285828.jpg",
+      "badge": "Photo"
+    },
+    {
+      "id": "photo-miss-lithuania-vilnius-v9-1797148539332",
+      "title": "Miss Lithuania Vilnius v9",
+      "subtitle": "Still · JPG",
+      "src": "media/pictures/miss_lithuania_vilnius_v9_1797148539332.jpg",
       "badge": "Photo"
     }
   ]
