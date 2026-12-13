@@ -225,7 +225,7 @@ document.documentElement.addEventListener("mouseleave", () => {
 
 async function loadManifest() {
   try {
-    const response = await fetch("media-manifest.json", { cache: "no-store" });
+    const response = await fetch(`media-manifest.json?t=${Date.now()}`, { cache: "no-store" });
     if (!response.ok) return;
     const data = await response.json();
     if (Array.isArray(data.videos)) {
